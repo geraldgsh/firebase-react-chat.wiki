@@ -116,3 +116,25 @@ firebase-react-chat
 ```
 
 ### 8. Anything else in the folder is unnecessary for this project and can safely be removed.
+
+### 9. Import and initialize Firebase using the configuration details from Firebase dashboard. Then, export the authentication and database modules.
+
+```jsx
+./src/services/firebase.jsx
+
+import firebase from "firebase/app";
+import "firebase/auth";
+import "firebase/database";
+const config = {
+  apiKey: <key>,
+  authDomain: "<app-name>.firebaseapp.com",
+  databaseURL: "https://<app-name>.firebaseio.com"
+};
+
+firebase.initializeApp(firebaseConfig);
+firebase.analytics();
+
+export const auth = firebase.auth;
+export const db = firebase.database();
+```
+
