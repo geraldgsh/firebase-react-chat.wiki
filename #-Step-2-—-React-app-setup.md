@@ -75,11 +75,11 @@ npm start
 
 ![](https://css-tricks.com/wp-content/uploads/2020/03/logku1nk-2.png)
 
-* <mark>/components</mark>: contains reusable widgets used in different pages
-* <mark>/helpers</mark>: a set of reusable functions
-* <mark>/containers</mark>: the app views
-* <mark>/services</mark>: third-party services that we’re using (e.g. Firebase)
-* <mark>App.js</mark>: the root component
+* <strong>/components</strong>: contains reusable widgets used in different pages
+* <strong>/helpers</strong>: a set of reusable functions
+* <strong>/containers</strong>: the app views
+* <strong>/services</strong>: third-party services that we’re using (e.g. Firebase)
+* <strong>App.js</strong>: the root component
 
 ```
 firebase-react-chat
