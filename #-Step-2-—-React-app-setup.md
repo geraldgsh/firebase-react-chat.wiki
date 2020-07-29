@@ -161,3 +161,41 @@ import './assets/styles.css';
 ```
 
 Block above are ES6 imports. React imports and other packages needed to build out the app. Containers are also imported to be configured in router later.
+
+### 11. Set up routes
+
+The app will have public routes (accessible without authentication) and a private route (accessible only with authentication). Since React doesn’t provide a way to check the authenticated state, create higher-order components (HOCs) for both types of routes.
+
+HOCs will:
+
+* wrap a <Route>,
+* pass props from the router to the <Route>,
+* render the component depending on the authenticated state, and
+* redirect the user to a specified route if the condition is not met
+* Let’s write the code for our <PrivateRoute> HOC.
+
+<mark><PrivateRoute><mark> HOC as below;
+
+```jsx
+src/App.js
+
+function PrivateRoute({ component: Component, authenticated, ...rest }) {
+  return (
+    <Route
+      {...rest}
+      render={props =>
+        authenticated === true ? (
+          <Component {...props} />
+        ) : (
+            <Redirect
+              to={{ pathname: "/login", state: { from: props.location } }}
+            />
+          )
+      }
+    />
+  );
+}
+```
+
+It receives three props: the component to render if the condition is true, the authenticated state, and the ES6 spread operator to get the remaining parameters passed from the router. It checks if authenticated is true and renders the component passed, else it redirects to/login.
+
