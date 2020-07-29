@@ -1,12 +1,12 @@
 ## Generate boilerplate
 
-Use <strong>create-react-app</strong> to bootstrap a new React project. This downloads and installs the necessary packages required for a React application. 
+### 1. Use <strong>create-react-app</strong> to bootstrap a new React project. This downloads and installs the necessary packages required for a React application. 
 
 ```
 $ npm add firebase-react-chat
 ```
 
-Init git and push project to repository
+### 2. Git init and push project to repository
 
 ```
 firebase-react-chat$ git init
@@ -16,7 +16,7 @@ firebase-react-chat$ git remote add origin remote repository URL
 firebase-react-chat$ git push origin master
 ```
 
-<strong>cd</strong> into the project itself and add packages for React Router and Firebase.
+### 3. <strong>cd</strong> into the project itself and add packages for React Router and Firebase.
 
 ```
 $ npm add react-router-dom
@@ -57,21 +57,21 @@ $ npm add firebase
 removed 11 packages, updated 7 packages and audited 1952 packages in 28.167s
 ```
 
-Start the app with the following command;
+### 4. Start the app with the following command;
 
 ```
 npm start
 ```
 
-The page should load like below;
+### 5. The page should load like below;
 
 ![](https://css-tricks.com/wp-content/uploads/2020/03/m0f3daT8-1000x590.png)
 
-Default folder structure looks like below;
+### 6. Default folder structure looks like below;
 
 ![](https://css-tricks.com/wp-content/uploads/2020/03/vc0fDMX8.png)
 
-New folder structure should look like this;
+### 7. New folder structure should look like this;
 
 ![](https://css-tricks.com/wp-content/uploads/2020/03/logku1nk-2.png)
 
@@ -80,3 +80,39 @@ New folder structure should look like this;
 * <strong>/containers</strong>: the app views
 * <strong>/services</strong>: third-party services that we’re using (e.g. Firebase)
 * <strong>App.js</strong>: the root component
+
+```
+firebase-react-chat
+├── node_modules
+├── public
+│   ├── favicon.ico
+│   ├── index.html
+│   └── manifest.json
+├── src
+│   ├── components
+│   │   ├── Footers.jsx
+│   │   └── Header.jsx	
+│   ├── containers
+│   │   ├── Chat.jsx
+│   │   ├── Home.jsx
+│   │   ├── Login.jsx
+│   │   └── Signup.jsx
+│   ├── helpers
+│   │   ├── auth,.sx
+│   │   └── db.jsx
+│   ├── reducers
+│   │   └── firebase.js
+│   ├── App.jsx
+│   ├── index.jsx
+│   ├── service.Worker.js
+│   └── setupTest.js
+│
+├── .eslintrc.json
+├── .gitignore
+├── .stickler.yml
+├── README.md
+├── package.json
+└── firebase.json
+```
+
+### 8. Anything else in the folder is unnecessary for this project and can safely be removed.
