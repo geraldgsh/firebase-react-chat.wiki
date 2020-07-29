@@ -140,7 +140,7 @@ export const auth = firebase.auth;
 export const db = firebase.database();
 ```
 
-### 10. import our dependencies in src/App.js
+### 10. Import our dependencies in src/App.js
 
 ```jsx
 src/App.js
@@ -159,3 +159,5 @@ import Login from "./containers/Login";
 import { auth } from "./services/firebase";
 import './assets/styles.css';
 ```
+
+Block above are ES6 imports. React imports and other packages needed to build out the app. Containers are also imported to be configured in router later.
