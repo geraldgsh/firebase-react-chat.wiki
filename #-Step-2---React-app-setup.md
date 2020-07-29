@@ -75,8 +75,8 @@ New folder structure should look like this;
 
 ![](https://css-tricks.com/wp-content/uploads/2020/03/logku1nk-2.png)
 
-*<strong>/components</strong>: contains reusable widgets used in different pages
-*<strong>/helpers</strong>: a set of reusable functions
-*<strong>/containers</strong>: the app views
-*<strong>/services</strong>: third-party services that we’re using (e.g. Firebase)
-*<strong>App.js</strong>: the root component
+* <strong>/components</strong>: contains reusable widgets used in different pages
+* <strong>/helpers</strong>: a set of reusable functions
+* <strong>/containers</strong>: the app views
+* <strong>/services</strong>: third-party services that we’re using (e.g. Firebase)
+* <strong>App.js</strong>: the root component
