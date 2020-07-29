@@ -1,6 +1,6 @@
 ## Generate boilerplate
 
-### 1. Use <mark>create-react-app</mark> to bootstrap a new React project. This downloads and installs the necessary packages required for a React application. 
+### 1. Use <u>create-react-app</u> to bootstrap a new React project. This downloads and installs the necessary packages required for a React application. 
 
 ```
 $ npm add firebase-react-chat
