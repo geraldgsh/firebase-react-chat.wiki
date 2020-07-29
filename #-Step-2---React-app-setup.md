@@ -1,3 +1,82 @@
 ## Generate boilerplate
 
 Use <strong>create-react-app</strong> to bootstrap a new React project. This downloads and installs the necessary packages required for a React application. 
+
+```
+$ npm add firebase-react-chat
+```
+
+Init git and push project to repository
+
+```
+firebase-react-chat$ git init
+firebase-react-chat$  git add .
+firebase-react-chat$ git commit -m "First commit"
+firebase-react-chat$ git remote add origin remote repository URL
+firebase-react-chat$ git push origin master
+```
+
+<strong>cd</strong> into the project itself and add packages for React Router and Firebase.
+
+```
+$ npm add react-router-dom
+> core-js@3.6.5 postinstall /mnt/d/Google_Drive/Microverse/6.React/firebase-react-chat/node_modules/@firebase/polyfill/node_modules/core-js
+> node -e "try{require('./postinstall')}catch(e){}"
+
+Thank you for using core-js ( https://github.com/zloirock/core-js ) for polyfilling JavaScript standard library!
+
+The project needs your help! Please consider supporting of core-js on Open Collective or Patreon:
+> https://opencollective.com/core-js
+> https://www.patreon.com/zloirock
+
+Also, the author of core-js ( https://github.com/zloirock ) is looking for a good job -)
+
+
+> core-js@2.6.11 postinstall /mnt/d/Google_Drive/Microverse/6.React/firebase-react-chat/node_modules/babel-runtime/node_modules/core-js
+> node -e "try{require('./postinstall')}catch(e){}"
+
+
+> core-js@3.6.5 postinstall /mnt/d/Google_Drive/Microverse/6.React/firebase-react-chat/node_modules/core-js
+> node -e "try{require('./postinstall')}catch(e){}"
+
+
+> core-js-pure@3.6.5 postinstall /mnt/d/Google_Drive/Microverse/6.React/firebase-react-chat/node_modules/core-js-pure
+> node -e "try{require('./postinstall')}catch(e){}"
+
+
+> protobufjs@6.10.1 postinstall /mnt/d/Google_Drive/Microverse/6.React/firebase-react-chat/node_modules/protobufjs
+> node scripts/postinstall
+
++ react-router-dom@5.2.0
++ firebase@7.17.1
+added 544 packages from 204 contributors, removed 146 packages, updated 1400 packages and audited 1953 packages in 391.073s
+
+$ npm add firebase
+
++ firebase@7.17.1
+removed 11 packages, updated 7 packages and audited 1952 packages in 28.167s
+```
+
+Start the app with the following command;
+
+```
+npm start
+```
+
+The page should load like below;
+
+![](https://css-tricks.com/wp-content/uploads/2020/03/m0f3daT8-1000x590.png)
+
+Default folder structure looks like below;
+
+![](https://css-tricks.com/wp-content/uploads/2020/03/vc0fDMX8.png)
+
+New folder structure should look like this;
+
+![](https://css-tricks.com/wp-content/uploads/2020/03/logku1nk-2.png)
+
+*<strong>/components</strong>: contains reusable widgets used in different pages
+*<strong>/helpers</strong>: a set of reusable functions
+*<strong>/containers</strong>: the app views
+*<strong>/services</strong>: third-party services that we’re using (e.g. Firebase)
+*<strong>App.js</strong>: the root component
