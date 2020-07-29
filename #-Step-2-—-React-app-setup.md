@@ -16,7 +16,7 @@ firebase-react-chat$ git remote add origin remote repository URL
 firebase-react-chat$ git push origin master
 ```
 
-### 3. <mark>cd</mark> into the project itself and add packages for React Router and Firebase.
+### 3. <u>cd</u> into the project itself and add packages for React Router and Firebase.
 
 ```
 $ npm add react-router-dom
@@ -75,11 +75,11 @@ npm start
 
 ![](https://css-tricks.com/wp-content/uploads/2020/03/logku1nk-2.png)
 
-* <mark>/components</mark>: contains reusable widgets used in different pages
-* <mark>/helpers</mark>: a set of reusable functions
-* <mark>/containers</mark>: the app views
-* <mark>/services</mark>: third-party services that we’re using (e.g. Firebase)
-* <mark>App.js</mark>: the root component
+* <u>/components</u>: contains reusable widgets used in different pages
+* <u>/helpers</u>: a set of reusable functions
+* <u>/containers</u>: the app views
+* <u>/services</u>: third-party services that we’re using (e.g. Firebase)
+* <u>App.js</u>: the root component
 
 ```
 firebase-react-chat
