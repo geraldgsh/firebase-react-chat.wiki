@@ -40,5 +40,7 @@ Constructors sets initial state of the app. <strong>componentDidMount<strong> li
       }
     });
   }
-
 ```
+
+Firebase provides an intuitive method called <strong>onAuthStateChanged</strong> that is triggered when the authenticated state changes. We use this to update our initial state. <strong>user</strong> is null if the user< is not authenticated. If the user is <strong>true</strong>, we update authenticated to <strong>true</strong>; else we set it to <strong>false</strong>. We also set loading to <strong>false</strong> either way.
+
