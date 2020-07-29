@@ -199,3 +199,19 @@ function PrivateRoute({ component: Component, authenticated, ...rest }) {
 
 It receives three props: the component to render if the condition is true, the authenticated state, and the ES6 spread operator to get the remaining parameters passed from the router. It checks if authenticated is true and renders the component passed, else it redirects to/login.
 
+```jsx
+src/App.js
+
+function PublicRoute({ component: Component, authenticated, ...rest }) {
+  return (
+    <Route
+      {...rest}
+      render={(props) => authenticated === false
+        ? <Component {...props} />
+        : <Redirect to='/chat' />}
+    />
+  )
+}
+```
+
+The <mark><PublicRoute></mark> is pretty much the same. It renders our public routes and redirects to the <mark>/chat</mark> path if the authenticated state becomes true. We can use the HOCs in our render method:
