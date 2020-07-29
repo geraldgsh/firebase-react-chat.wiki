@@ -1,6 +1,6 @@
 ## Generate boilerplate
 
-### 1. Use <strong>create-react-app</strong> to bootstrap a new React project. This downloads and installs the necessary packages required for a React application. 
+### 1. Use <mark>create-react-app</mark> to bootstrap a new React project. This downloads and installs the necessary packages required for a React application. 
 
 ```
 $ npm add firebase-react-chat
@@ -16,7 +16,7 @@ firebase-react-chat$ git remote add origin remote repository URL
 firebase-react-chat$ git push origin master
 ```
 
-### 3. <strong>cd</strong> into the project itself and add packages for React Router and Firebase.
+### 3. <mark>cd</mark> into the project itself and add packages for React Router and Firebase.
 
 ```
 $ npm add react-router-dom
@@ -75,11 +75,11 @@ npm start
 
 ![](https://css-tricks.com/wp-content/uploads/2020/03/logku1nk-2.png)
 
-* <strong>/components</strong>: contains reusable widgets used in different pages
-* <strong>/helpers</strong>: a set of reusable functions
-* <strong>/containers</strong>: the app views
-* <strong>/services</strong>: third-party services that we’re using (e.g. Firebase)
-* <strong>App.js</strong>: the root component
+* <mark>/components</mark>: contains reusable widgets used in different pages
+* <mark>/helpers</mark>: a set of reusable functions
+* <mark>/containers</mark>: the app views
+* <mark>/services</mark>: third-party services that we’re using (e.g. Firebase)
+* <mark>App.js</mark>: the root component
 
 ```
 firebase-react-chat
