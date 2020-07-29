@@ -174,7 +174,7 @@ HOCs will:
 * redirect the user to a specified route if the condition is not met
 * Let’s write the code for our <PrivateRoute> HOC.
 
-<mark><PrivateRoute><mark> HOC as below;
+<strong><PrivateRoute><strong> HOC as below;
 
 ```jsx
 src/App.js
@@ -197,7 +197,7 @@ function PrivateRoute({ component: Component, authenticated, ...rest }) {
 }
 ```
 
-It receives three props: the component to render if the condition is true, the authenticated state, and the ES6 spread operator to get the remaining parameters passed from the router. It checks if authenticated is true and renders the component passed, else it redirects to/login.
+It receives three props: the component to render if the condition is true, the authenticated state, and the ES6 spread operator to get the remaining parameters passed from the router. It checks if authenticated is true and renders the component passed, else it redirects to <strong>/login</strong>.
 
 ```jsx
 src/App.js
@@ -214,4 +214,22 @@ function PublicRoute({ component: Component, authenticated, ...rest }) {
 }
 ```
 
-The <mark><PublicRoute></mark> is pretty much the same. It renders our public routes and redirects to the <mark>/chat</mark> path if the authenticated state becomes true. We can use the HOCs in our render method:
+The <strong><PublicRoute></strong> is pretty much the same. It renders public routes and redirects to the <strong>/chat</strong> path if the authenticated state becomes true. Uuse the HOCs in render method with App function:
+
+```jsx
+src/App.js
+
+render() {
+  return this.state.loading === true ? <h2>Loading...</h2> : (
+    <Router>
+      <Switch>
+        <Route exact path="/" component={Home}></Route>
+        <PrivateRoute path="/chat" authenticated={this.state.authenticated} component={Chat}></PrivateRoute>
+        <PublicRoute path="/signup" authenticated={this.state.authenticated} component={Signup}></PublicRoute>
+        <PublicRoute path="/login" authenticated={this.state.authenticated} component={Login}></PublicRoute>
+      </Switch>
+    </Router>
+  );
+}
+
+```
