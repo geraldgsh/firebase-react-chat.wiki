@@ -89,6 +89,8 @@ firebase-react-chat
 │   ├── index.html
 │   └── manifest.json
 ├── src
+│   ├── assets
+│   │   └── styles.css
 │   ├── components
 │   │   ├── Footers.jsx
 │   │   └── Header.jsx	
@@ -138,3 +140,22 @@ export const auth = firebase.auth;
 export const db = firebase.database();
 ```
 
+### 10. import our dependencies in src/App.js
+
+```jsx
+src/App.js
+
+import React, { Component } from "react";
+import {
+  Route,
+  BrowserRouter as Router,
+  Switch,
+  Redirect
+} from "react-router-dom";
+import Home from "./containers/Home";
+import Chat from "./containers/Chat";
+import Signup from "./containers/Signup";
+import Login from "./containers/Login";
+import { auth } from "./services/firebase";
+import './assets/styles.css';
+```
