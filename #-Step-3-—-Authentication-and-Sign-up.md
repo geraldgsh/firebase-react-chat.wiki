@@ -20,7 +20,7 @@ class App extends Component {
 export default App;
 ```
 
-Constructors sets initial state of the app. <strong>componentDidMount<strong> lifecycle hook checks if the user is authenticated. This should be added after contructor;
+Constructors sets initial state of the app. <strong>componentDidMount</strong> lifecycle hook checks if the user is authenticated. This should be added after contructor;
 
 ```jsx
 ./src/app.jsx
