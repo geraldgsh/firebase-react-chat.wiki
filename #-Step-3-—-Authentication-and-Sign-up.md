@@ -112,3 +112,20 @@ export default class SignUp extends Component {
 }
  
 ```
+
+Form and input fields are bound to a method before the render():
+
+```jsx
+./src/containters/Signup.js
+
+constructor(props) {
+  super(props);
+  this.state = {
+    error: null,
+    email: '',
+    password: '',
+  };
+  this.handleChange = this.handleChange.bind(this);
+  this.handleSubmit = this.handleSubmit.bind(this);
+}
+```
