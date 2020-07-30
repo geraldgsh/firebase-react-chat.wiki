@@ -46,4 +46,69 @@ Firebase provides an intuitive method called <strong>onAuthStateChanged</strong>
 
 ## 2. Sign up with email and password
 
+Users will be able to sign up through email and password. The <strong>helpers</strong> folder contains a set of methods to handle authentication logic. Inside this folder, let’s create a new file called <strong>auth.js</strong> and add this:
 
+```jsx
+./src/helpers/auth.js
+
+import { auth } from "../services/firebase";
+```
+
+Import the auth module from the service.
+
+```jsx
+./src/helpers/auth.js
+
+export function signup(email, password) {
+  return auth().createUserWithEmailAndPassword(email, password);
+}
+
+export function signin(email, password) {
+  return auth().signInWithEmailAndPassword(email, password);
+}
+```
+
+There are two methods: signup and signin:
+
+* <strong>signup</strong> will create a new user using their email and password. 
+* <strong>signin</strong> will log in an existing user created with email and password.
+
+Create our <strong><Signup></strong> page by creating a new file Signup.js file in the containers folder.
+
+```jsx
+./src/containters/Signup.js
+
+import React, { Component } from 'react';
+import { Link } from 'react-router-dom';
+import { signup } from '../helpers/auth';
+
+export default class SignUp extends Component {
+
+  render() {
+    return (
+      <div>
+        <form onSubmit={this.handleSubmit}>
+          <h1>
+            Sign Up to
+          <Link to="/">Chatty</Link>
+          </h1>
+          <p>Fill in the form below to create an account.</p>
+          <div>
+            <input placeholder="Email" name="email" type="email" onChange={this.handleChange} value={this.state.email}></input>
+          </div>
+          <div>
+            <input placeholder="Password" name="password" onChange={this.handleChange} value={this.state.password} type="password"></input>
+          </div>
+          <div>
+            {this.state.error ? <p>{this.state.error}</p> : null}
+            <button type="submit">Sign up</button>
+          </div>
+          <hr></hr>
+          <p>Already have an account? <Link to="/login">Login</Link></p>
+        </form>
+      </div>
+    )
+  }
+}
+ 
+```
