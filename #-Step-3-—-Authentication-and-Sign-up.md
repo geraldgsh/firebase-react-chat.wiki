@@ -129,3 +129,190 @@ constructor(props) {
   this.handleSubmit = this.handleSubmit.bind(this);
 }
 ```
+
+Set the initial state of the container. Bind the handleChange and handleSubmit methods to the component’s this scope.
+
+```jsx
+./src/containters/Signup.js
+
+handleChange(event) {
+  this.setState({
+    [event.target.name]: event.target.value
+  });
+}
+```
+
+Add the <strong>handleChange</strong> method that input fields are bound to. The method uses computed properties to dynamically determine the key and set the corresponding state variable.
+
+```jsx
+./src/containters/Signup.js
+
+async handleSubmit(event) {
+  event.preventDefault();
+  this.setState({ error: '' });
+  try {
+    await signup(this.state.email, this.state.password);
+  } catch (error) {
+    this.setState({ error: error.message });
+  }
+}
+```
+
+For handleSubmit, default behavior for form submissions (which simply reloads the browser, among other things) is prevented. Method also clears up the error state variable, then using the signup() method imported from helpers/auth to pass the email and password entered by the user.
+
+If the registration is successful, users get redirected to the /Chats route. This is possible with the combination of onAuthStateChanged and the HOCs. If registration fails, set the error variable which displays a message to users.
+
+### 2. Authenticating users with email and password
+
+The login page is identical to the signup page. The only difference is the the <strong>signin</strong> method from the helpers. That said, create another new file in the pages directory, this time called <strong>Login.js</strong>, with the following code:
+
+```jsx
+./src/pages/Login.js
+
+import React, { Component } from "react";
+import { Link } from "react-router-dom";
+import { signin, signInWithGoogle, signInWithGitHub } from "../helpers/auth";
+
+export default class Login extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      error: null,
+      email: "",
+      password: ""
+    };
+    this.handleChange = this.handleChange.bind(this);
+    this.handleSubmit = this.handleSubmit.bind(this);
+  }
+
+  handleChange(event) {
+    this.setState({
+      [event.target.name]: event.target.value
+    });
+  }
+
+  async handleSubmit(event) {
+    event.preventDefault();
+    this.setState({ error: "" });
+    try {
+      await signin(this.state.email, this.state.password);
+    } catch (error) {
+      this.setState({ error: error.message });
+    }
+  }
+
+  render() {
+    return (
+      <div>
+        <form
+          autoComplete="off"
+          onSubmit={this.handleSubmit}
+        >
+          <h1>
+            Login to
+            <Link to="/">
+              Chatty
+            </Link>
+          </h1>
+          <p>
+            Fill in the form below to login to your account.
+          </p>
+          <div>
+            <input
+              placeholder="Email"
+              name="email"
+              type="email"
+              onChange={this.handleChange}
+              value={this.state.email}
+            />
+          </div>
+          <div>
+            <input
+              placeholder="Password"
+              name="password"
+              onChange={this.handleChange}
+              value={this.state.password}
+              type="password"
+            />
+          </div>
+          <div>
+            {this.state.error ? (
+              <p>{this.state.error}</p>
+            ) : null}
+            <button type="submit">Login</button>
+          </div>
+          <hr />
+          <p>
+            Don't have an account? <Link to="/signup">Sign up</Link>
+          </p>
+        </form>
+      </div>
+    );
+  }
+}
+```
+
+When the user successfully logs in, they’re redirected to /chat.
+
+## 3. Authenticating with a Google account
+
+Firebase allows us to authenticate users with a valid Google account. Add a new method to <strong>helpers/auth.js</strong> to handle Google authentication.
+
+```jsx
+./src/helpers/auth.jsx
+
+export function signInWithGoogle() {
+  const provider = new auth.GoogleAuthProvider();
+  return auth().signInWithPopup(provider);
+}
+
+```
+Here is an instance of the <strong>GoogleAuthProvider</strong>. Then call <strong>signInWithPopup</strong> with the provider as a parameter. When this method is called, a pop up will appear and take the user through the Google sign in flow before redirecting them back to the app. 
+
+Import the method;
+
+```jsx
+./src/containers/login.jsx
+
+import { signin, signInWithGoogle, signInWithGitHub } from "../helpers/auth";
+
+```
+
+Add a button to trigger the method, just under the Sign up button:
+
+```jsx
+./src/containers/login.jsx
+
+<p>You can also log in with any of these services</p>
+<button className="btn btn-danger mr-2" type="button" onClick={this.googleSignIn}>
+  Sign in with Google
+</button>
+```
+
+Add the onClick handler:
+
+```jsx
+./src/containers/login.jsx
+
+async googleSignIn() {
+  try {
+    await signInWithGoogle();
+  } catch (error) {
+    this.setState({ error: error.message });
+  }
+}
+```
+
+Bind the handler to the component:
+
+```jsx
+./src/containers/login.jsx
+
+constructor() {
+  // ...
+  this.githubSignIn = this.githubSignIn.bind(this);
+}
+
+```
+
+When the button is clicked, it takes users through the Google sign in flow and, if successful, the app redirects the user to the chat route.
