@@ -316,3 +316,62 @@ constructor() {
 ```
 
 When the button is clicked, it takes users through the Google sign in flow and, if successful, the app redirects the user to the chat route.
+
+## 4. Authenticating with a GitHub account
+
+Add a new method to <strong>helpers/auth.js</strong>:
+
+```jsx
+./src/helpers/auth.js 
+
+export function signInWithGitHub() {
+  const provider = new auth.GithubAuthProvider();
+  return auth().signInWithPopup(provider);
+}
+```
+
+Similar to the Google sign in interface,create a <strong>GithubAuthProvider</strong>. Then, we’ll call <strong>signInWithPopup</strong> with the provider.
+
+In <strong>pages/Signup.jsx</strong>, we update our imports to include the <strong>signInWithGitHub</strong> method:
+
+```jsx
+./src/containers/Signup.js
+
+import { signup, signInWithGoogle, signInWithGitHub } from "../helpers/auth";
+```
+
+Add a button for GitHub sign up:
+
+```jsx
+./src/containers/Signup.js
+
+<button className="btn btn-secondary" type="button" onClick={this.githubSignIn}>
+  Sign up with GitHub
+</button>
+```
+
+Add a click handler for the button which triggers the GitHub sign up flow:
+
+```jsx
+./src/containers/Signup.js
+
+async githubSignIn() {
+  try {
+    await signInWithGitHub();
+  } catch (error) {
+    this.setState({ error: error.message });
+  }
+}
+```
+
+Bind the handler to the component:
+
+```jsx
+./src/containers/Signup.js
+
+constructor() {
+  // ...
+  this.githubSignIn = this.githubSignIn.bind(this);
+}
+
+```
