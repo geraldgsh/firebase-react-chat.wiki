@@ -19,7 +19,7 @@ firebase-react-chat$ git push origin master
 ### 3. <u>cd</u> into the project itself and add packages for React Router and Firebase.
 
 ```
-$ npm add react-router-dom
+$ npm add react react-router-dom firebase react-scripts
 > core-js@3.6.5 postinstall /mnt/d/Google_Drive/Microverse/6.React/firebase-react-chat/node_modules/@firebase/polyfill/node_modules/core-js
 > node -e "try{require('./postinstall')}catch(e){}"
 
