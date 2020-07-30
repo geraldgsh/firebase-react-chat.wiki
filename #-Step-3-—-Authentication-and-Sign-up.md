@@ -162,7 +162,7 @@ For handleSubmit, default behavior for form submissions (which simply reloads th
 
 If the registration is successful, users get redirected to the /Chats route. This is possible with the combination of onAuthStateChanged and the HOCs. If registration fails, set the error variable which displays a message to users.
 
-### 2. Authenticating users with email and password
+### 3. Authenticating users with email and password
 
 The login page is identical to the signup page. The only difference is the the <strong>signin</strong> method from the helpers. That said, create another new file in the pages directory, this time called <strong>Login.js</strong>, with the following code:
 
@@ -254,7 +254,7 @@ export default class Login extends Component {
 
 When the user successfully logs in, they’re redirected to /chat.
 
-## 3. Authenticating with a Google account
+## 4. Authenticating with a Google account
 
 Firebase allows us to authenticate users with a valid Google account. Add a new method to <strong>helpers/auth.js</strong> to handle Google authentication.
 
@@ -317,7 +317,7 @@ constructor() {
 
 When the button is clicked, it takes users through the Google sign in flow and, if successful, the app redirects the user to the chat route.
 
-## 4. Authenticating with a GitHub account
+## 5. Authenticating with a GitHub account
 
 Add a new method to <strong>helpers/auth.js</strong>:
 
