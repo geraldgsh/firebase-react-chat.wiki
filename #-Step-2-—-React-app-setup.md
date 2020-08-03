@@ -233,3 +233,42 @@ render() {
 }
 
 ```
+
+### 11. Hide API Keys
+
+When create a React app with create-react-app, env variables will become a part of the build.
+
+#### a. Create a file called .env in the root of your project’s directory.
+
+Here’s the app’s tree:
+
+```
+- firebase-react-chat
+  - node_modules
+  - public
+  - src
+  - .env         <-- create it here
+  - .gitignore
+  - package-lock.json
+  - package.json
+```
+
+#### b. Inside the .env file, `create an API key name of choice and assign it.
+
+```
+// .env
+
+API_KEY=your_api_key            <-- nope, this won't work
+REACT_APP_API_KEY=your_api_key  <-- yes!
+// Example:
+// REACT_APP_GOOGLE_API_KEY=123456
+```
+
+#### c. Add the .env file to .gitignore file.
+
+```
+// .gitignore
+
+# api keys
+.env       <-- add this line
+```
