@@ -255,13 +255,14 @@ Here’s the app’s tree:
 
 #### b. Inside the .env file, `create an API key name of choice and assign it.
 
+** Prefix REACT_APP_ is mandatory
+
 ```
 // .env
 
-API_KEY=your_api_key            <-- nope, this won't work
 REACT_APP_API_KEY=your_api_key  <-- yes!
 // Example:
-// REACT_APP_GOOGLE_API_KEY=123456
+// REACT_APP_API_GKEY=123456 <-- without "" or ''
 ```
 
 #### c. Add the .env file to .gitignore file.
@@ -271,4 +272,18 @@ REACT_APP_API_KEY=your_api_key  <-- yes!
 
 # api keys
 .env       <-- add this line
+```
+
+#### d. Add variable in target file
+
+```
+./src/services/firebase.jsx
+
+.
+.
+const config = {
+  apiKey: process.env.REACT_APP_API_GKEY,
+.
+.
+
 ```
